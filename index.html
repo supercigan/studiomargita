@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Margita — Elegantní kadeřnictví v Uherském Hradišti</title>
+<meta name="description" content="Moderní kadeřnický salon v srdci Uherského Hradiště. Střihy, barvení, balayage, melír. Objednávky telefonicky.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { overflow-x: hidden; scroll-behavior: smooth; }
+body {
+  overflow-x: hidden;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--warm-white);
+  color: var(--text);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============================================
+   DESIGN TOKENS
+   ============================================ */
+:root {
+  --slate:      #2B2D3A;
+  --slate-m:    #3E4155;
+  --clay:       #C4785A;
+  --clay-d:     #A35E42;
+  --clay-l:     #F2E0D7;
+  --clay-ll:    #FAF4F1;
+  --warm-white: #F9F5F0;
+  --stone:      #EDE7DF;
+  --stone-d:    #DDD8D0;
+  --white:      #FFFFFF;
+  --text:       #2B2D3A;
+  --text-mid:   #5A5768;
+  --text-light: #9490A0;
+  --border:     #DDD8D0;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+h1, h2, h3, h4 {
+  font-family: 'Fraunces', serif;
+  line-height: 1.15;
+  color: var(--slate);
+}
+h1 { font-size: clamp(2.6rem, 5.5vw, 4.4rem); font-weight: 600; }
+h2 { font-size: clamp(2rem, 3.8vw, 3rem); font-weight: 600; }
+h3 { font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 600; }
+p { color: var(--text-mid); font-size: 0.96rem; line-height: 1.75; }
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 1.2rem;
+}
+.section-label::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: var(--clay);
+  flex-shrink: 0;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.85rem 1.8rem;
+  border-radius: 4px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.25s ease;
+  min-height: 48px;
+}
+.btn-primary {
+  background: var(--clay);
+  color: var(--white);
+}
+.btn-primary:hover { background: var(--clay-d); transform: translateY(-2px); }
+.btn-ghost {
+  background: transparent;
+  color: var(--slate);
+  border: 1.5px solid var(--slate);
+}
+.btn-ghost:hover { background: var(--slate); color: var(--white); transform: translateY(-2px); }
+.btn-ghost-light {
+  background: transparent;
+  color: var(--white);
+  border: 1.5px solid rgba(255,255,255,0.5);
+}
+.btn-ghost-light:hover { background: rgba(255,255,255,0.1); border-color: var(--white); }
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 0 5%;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: transparent;
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+nav.scrolled {
+  background: var(--slate);
+  box-shadow: 0 2px 20px rgba(43,45,58,0.15);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.nav-logo-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--clay);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.nav-logo-icon svg { width: 22px; height: 22px; }
+.nav-logo-text {
+  font-family: 'Fraunces', serif;
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--slate);
+  line-height: 1;
+  transition: color 0.35s;
+}
+nav.scrolled .nav-logo-text { color: var(--white); }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--slate);
+  transition: color 0.2s;
+  padding: 4px 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+nav.scrolled .nav-links a { color: rgba(255,255,255,0.8); }
+.nav-links a:hover { color: var(--clay); }
+nav.scrolled .nav-links a:hover { color: var(--white); }
+.nav-cta {
+  padding: 0.6rem 1.4rem !important;
+  background: var(--clay);
+  color: var(--white) !important;
+  border-radius: 4px;
+  min-height: 44px;
+}
+.nav-cta:hover { background: var(--clay-d); color: var(--white) !important; }
+nav.scrolled .nav-cta { background: var(--clay); color: var(--white) !important; }
+
+/* Hamburger */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+  background: none;
+  border: none;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+.nav-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--slate);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+nav.scrolled .nav-hamburger span { background: var(--white); }
+.nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.nav-mobile {
+  display: none;
+  position: fixed;
+  top: 72px; left: 0; right: 0;
+  background: var(--slate);
+  padding: 1.5rem 5% 2rem;
+  flex-direction: column;
+  gap: 0;
+  z-index: 999;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+.nav-mobile.open { display: flex; }
+.nav-mobile a {
+  display: block;
+  padding: 1rem 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  transition: color 0.2s;
+  min-height: 44px;
+}
+.nav-mobile a:hover { color: var(--white); }
+.nav-mobile a:last-child { border-bottom: none; }
+.nav-mobile .mobile-cta {
+  margin-top: 1rem;
+  background: var(--clay);
+  color: var(--white);
+  padding: 0.9rem 1.4rem;
+  border-radius: 4px;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--warm-white);
+  position: relative;
+  overflow: hidden;
+}
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 6% 80px 8%;
+  position: relative;
+  z-index: 2;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--clay-ll);
+  border: 1px solid var(--clay-l);
+  border-radius: 100px;
+  padding: 6px 14px 6px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--clay-d);
+  letter-spacing: 0.06em;
+  margin-bottom: 1.8rem;
+  width: fit-content;
+}
+.hero-badge-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--clay);
+  border-radius: 50%;
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.hero-title {
+  margin-bottom: 1.4rem;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--clay);
+}
+.hero-sub {
+  font-size: 1rem;
+  color: var(--text-mid);
+  max-width: 440px;
+  line-height: 1.8;
+  margin-bottom: 2.4rem;
+}
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.hero-info {
+  display: flex;
+  gap: 2rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.hero-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.hero-info-item span:first-child {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-light);
+}
+.hero-info-item span:last-child {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--slate);
+}
+
+/* Hero visual panel */
+.hero-visual {
+  background: var(--slate);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero-visual-inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.hero-monogram {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(12rem, 20vw, 18rem);
+  font-weight: 300;
+  font-style: italic;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255,255,255,0.12);
+  line-height: 1;
+  user-select: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+/* Geometric decoration */
+.hero-geo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero-geo-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(196,120,90,0.18);
+}
+.hero-geo-circle:nth-child(1) { width: 340px; height: 340px; top: 10%; right: -80px; }
+.hero-geo-circle:nth-child(2) { width: 200px; height: 200px; top: 30%; right: 20%; }
+.hero-geo-circle:nth-child(3) { width: 480px; height: 480px; bottom: -120px; left: -100px; }
+.hero-clay-block {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 35%;
+  background: linear-gradient(to top, rgba(196,120,90,0.15), transparent);
+}
+.hero-card {
+  position: relative;
+  z-index: 3;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  backdrop-filter: blur(8px);
+  border-radius: 8px;
+  padding: 2rem 2.4rem;
+  color: var(--white);
+  text-align: left;
+  max-width: 280px;
+}
+.hero-card-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 0.8rem;
+}
+.hero-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+.hero-card p {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.6;
+}
+.hero-card-team {
+  display: flex;
+  gap: 6px;
+  margin-top: 1rem;
+}
+.hero-card-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--clay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--white);
+  font-family: 'Fraunces', serif;
+}
+.hero-card-dot:nth-child(2) { background: var(--clay-d); }
+.hero-card-dot:nth-child(3) { background: rgba(196,120,90,0.5); }
+.hero-card-dot:nth-child(4) { background: rgba(196,120,90,0.3); }
+
+/* ============================================
+   ABOUT / KDO JSME
+   ============================================ */
+#kdo-jsme {
+  background: var(--white);
+  padding: 6rem 8%;
+}
+.about-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: end;
+  margin-bottom: 4rem;
+}
+.about-header h2 { max-width: 480px; }
+.about-header-right { color: var(--text-mid); }
+.about-header-right p { font-size: 1rem; line-height: 1.8; }
+.about-line {
+  width: 48px;
+  height: 3px;
+  background: var(--clay);
+  margin-bottom: 1.8rem;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.team-card {
+  background: var(--warm-white);
+  border-radius: 8px;
+  padding: 2rem 1.8rem;
+  border: 1px solid var(--border);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.team-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--clay);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+.team-card:hover::before { transform: scaleX(1); }
+.team-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 40px rgba(43,45,58,0.1);
+  border-color: transparent;
+}
+.team-initial {
+  width: 52px;
+  height: 52px;
+  background: var(--clay-l);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Fraunces', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--clay-d);
+  margin-bottom: 1.2rem;
+}
+.team-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--slate);
+  margin-bottom: 0.3rem;
+}
+.team-phone {
+  font-size: 0.8rem;
+  color: var(--clay);
+  font-weight: 600;
+  margin-bottom: 1rem;
+  text-decoration: none;
+  display: block;
+}
+.team-phone:hover { color: var(--clay-d); }
+.team-bio {
+  font-size: 0.83rem;
+  color: var(--text-mid);
+  line-height: 1.7;
+}
+
+/* ============================================
+   SERVICES
+   ============================================ */
+#sluzby {
+  background: var(--stone);
+  padding: 6rem 8%;
+}
+.section-header {
+  max-width: 560px;
+  margin-bottom: 3.5rem;
+}
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.service-card {
+  background: var(--white);
+  border-radius: 8px;
+  padding: 2.2rem 2rem;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+.service-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 50px rgba(43,45,58,0.1);
+  border-color: var(--clay-l);
+}
+.service-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--clay-ll);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.4rem;
+}
+.service-icon svg { width: 22px; height: 22px; stroke: var(--clay-d); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.service-name {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--slate);
+  margin-bottom: 0.7rem;
+}
+.service-desc {
+  font-size: 0.85rem;
+  color: var(--text-mid);
+  line-height: 1.7;
+}
+
+/* ============================================
+   CENÍK
+   ============================================ */
+#cenik {
+  background: var(--slate);
+  padding: 6rem 8%;
+  color: var(--white);
+}
+#cenik .section-label { color: var(--clay); }
+#cenik .section-label::before { background: var(--clay); }
+#cenik h2 { color: var(--white); margin-bottom: 0.8rem; }
+#cenik > p {
+  color: rgba(255,255,255,0.6);
+  max-width: 580px;
+  margin-bottom: 3rem;
+  font-size: 0.9rem;
+}
+
+.price-note {
+  background: rgba(196,120,90,0.12);
+  border: 1px solid rgba(196,120,90,0.25);
+  border-radius: 6px;
+  padding: 1rem 1.5rem;
+  font-size: 0.83rem;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 2.5rem;
+  line-height: 1.6;
+}
+.price-note strong { color: var(--clay); }
+
+.price-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 2rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 6px;
+  padding: 4px;
+  width: fit-content;
+  flex-wrap: wrap;
+}
+.price-tab {
+  padding: 0.6rem 1.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.5);
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  border: none;
+  background: none;
+  min-height: 44px;
+}
+.price-tab.active {
+  background: var(--clay);
+  color: var(--white);
+}
+
+.price-panel { display: none; }
+.price-panel.active { display: block; }
+
+.price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.price-table thead tr {
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.price-table th {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+.price-table th:not(:first-child) { text-align: right; }
+.price-table tbody tr {
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  transition: background 0.2s;
+}
+.price-table tbody tr:hover { background: rgba(255,255,255,0.04); }
+.price-table td {
+  padding: 1rem 1rem;
+  color: rgba(255,255,255,0.8);
+  vertical-align: top;
+}
+.price-table td:not(:first-child) {
+  text-align: right;
+  font-family: 'Fraunces', serif;
+  font-size: 0.95rem;
+  color: var(--clay);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.price-table td:first-child { max-width: 320px; }
+.price-table .price-service-name {
+  font-weight: 600;
+  color: var(--white);
+  display: block;
+}
+.price-table .price-service-sub {
+  font-size: 0.76rem;
+  color: rgba(255,255,255,0.4);
+  margin-top: 2px;
+}
+.price-dash { color: rgba(255,255,255,0.2) !important; font-family: 'Plus Jakarta Sans', sans-serif !important; font-size: 0.8rem !important; }
+
+/* ============================================
+   WHY / PROČ MY
+   ============================================ */
+#proc-my {
+  background: var(--warm-white);
+  padding: 6rem 8%;
+}
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  margin-top: 3.5rem;
+}
+.why-item {
+  padding: 0;
+  position: relative;
+}
+.why-number {
+  font-family: 'Fraunces', serif;
+  font-size: 3.5rem;
+  font-weight: 300;
+  color: var(--clay-l);
+  line-height: 1;
+  margin-bottom: 1rem;
+  transition: color 0.3s;
+}
+.why-item:hover .why-number { color: var(--clay); }
+.why-title {
+  font-family: 'Fraunces', serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--slate);
+  margin-bottom: 0.6rem;
+  line-height: 1.4;
+}
+.why-desc { font-size: 0.85rem; color: var(--text-mid); line-height: 1.7; }
+
+/* ============================================
+   GALERIE
+   ============================================ */
+#galerie {
+  background: var(--stone);
+  padding: 6rem 8%;
+}
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 3rem;
+}
+.gallery-item {
+  aspect-ratio: 4/3;
+  background: var(--stone-d);
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+}
+.gallery-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--stone-d);
+  gap: 0.5rem;
+  color: var(--text-light);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+}
+.gallery-placeholder svg { width: 28px; height: 28px; opacity: 0.4; }
+.gallery-item:hover .gallery-placeholder { background: var(--stone); }
+.gallery-note {
+  margin-top: 1.5rem;
+  font-size: 0.82rem;
+  color: var(--text-light);
+  text-align: center;
+}
+.gallery-note a {
+  color: var(--clay);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* ============================================
+   KONTAKT
+   ============================================ */
+#kontakt {
+  background: var(--white);
+  padding: 6rem 8%;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  margin-top: 3.5rem;
+}
+.contact-info-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+.contact-item {}
+.contact-item-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-light);
+  margin-bottom: 0.6rem;
+}
+.contact-item-value {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--slate);
+  line-height: 1.5;
+}
+.contact-item-value a {
+  color: var(--clay);
+  text-decoration: none;
+  font-weight: 400;
+}
+.contact-item-value a:hover { color: var(--clay-d); }
+.contact-item-sub {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  margin-top: 0.3rem;
+  line-height: 1.6;
+}
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.hours-table tr {
+  border-bottom: 1px solid var(--border);
+}
+.hours-table tr:last-child { border-bottom: none; }
+.hours-table td {
+  padding: 0.7rem 0;
+  font-size: 0.88rem;
+}
+.hours-table td:first-child { color: var(--text-mid); }
+.hours-table td:last-child {
+  text-align: right;
+  font-weight: 600;
+  color: var(--slate);
+}
+.hours-closed { color: var(--text-light) !important; font-weight: 400 !important; }
+
+.contact-directions {
+  background: var(--warm-white);
+  border-radius: 8px;
+  padding: 2rem;
+  border: 1px solid var(--border);
+}
+.contact-directions h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--slate);
+  margin-bottom: 1rem;
+}
+.contact-directions p {
+  font-size: 0.85rem;
+  color: var(--text-mid);
+  line-height: 1.7;
+  margin-bottom: 0.8rem;
+}
+.contact-directions p:last-child { margin-bottom: 0; }
+
+.contact-form-side {}
+.contact-form-note {
+  background: var(--clay-ll);
+  border: 1px solid var(--clay-l);
+  border-radius: 8px;
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.contact-form-note svg {
+  width: 22px; height: 22px; stroke: var(--clay-d); fill: none;
+  stroke-width: 1.8; flex-shrink: 0; margin-top: 1px;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.contact-form-note p {
+  font-size: 0.85rem;
+  color: var(--clay-d);
+  line-height: 1.65;
+}
+.contact-form-note strong { color: var(--clay-d); font-weight: 700; }
+
+.contact-phones {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.phone-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem 1.5rem;
+  text-decoration: none;
+  transition: all 0.25s ease;
+  min-height: 48px;
+}
+.phone-card:hover {
+  border-color: var(--clay-l);
+  background: var(--clay-ll);
+  transform: translateX(4px);
+}
+.phone-icon {
+  width: 40px; height: 40px;
+  background: var(--clay-l);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.phone-icon svg { width: 18px; height: 18px; stroke: var(--clay-d); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.phone-info {}
+.phone-label { font-size: 0.7rem; color: var(--text-light); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+.phone-number { font-family: 'Fraunces', serif; font-size: 1.1rem; color: var(--slate); font-weight: 600; }
+
+.social-section { margin-top: 1.5rem; }
+.social-section-label {
+  font-size: 0.7rem;
+  color: var(--text-light);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 0.8rem;
+}
+.social-links { display: flex; gap: 0.8rem; }
+.social-link {
+  display: flex; align-items: center; gap: 8px;
+  padding: 0.65rem 1.2rem;
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--slate);
+  transition: all 0.25s ease;
+  min-height: 44px;
+}
+.social-link:hover { border-color: var(--clay-l); color: var(--clay-d); background: var(--clay-ll); }
+.social-link svg { width: 16px; height: 16px; }
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+  background: var(--slate);
+  padding: 3.5rem 8% 2rem;
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 4rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 2rem;
+}
+.footer-brand .nav-logo-text { color: var(--white); font-size: 1.4rem; }
+.footer-tagline {
+  font-size: 0.83rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.7;
+  margin-top: 1rem;
+  max-width: 240px;
+}
+.footer-col h4 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 1.2rem;
+  color: var(--clay);
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.footer-col ul a {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-col ul a:hover { color: var(--white); }
+.footer-col p {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.7;
+}
+.footer-col p a {
+  color: rgba(255,255,255,0.65);
+  text-decoration: none;
+}
+.footer-col p a:hover { color: var(--white); }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.35); }
+.footer-copy a { color: rgba(255,255,255,0.45); text-decoration: none; }
+
+/* ============================================
+   FADE-UP ANIMATIONS
+   ============================================ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fade-up.visible { opacity: 1; transform: none; }
+.fade-up.d1 { transition-delay: 0.1s; }
+.fade-up.d2 { transition-delay: 0.2s; }
+.fade-up.d3 { transition-delay: 0.3s; }
+.fade-up.d4 { transition-delay: 0.4s; }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1100px) {
+  .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .footer-inner .footer-brand { grid-column: 1/-1; }
+}
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-content { padding: 110px 6% 60px 6%; }
+  .hero-visual { display: none; }
+  .about-header { grid-template-columns: 1fr; gap: 1.5rem; }
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .nav-links { display: none; }
+  .nav-hamburger { display: flex; }
+}
+
+@media (max-width: 768px) {
+  #kdo-jsme, #sluzby, #cenik, #proc-my, #galerie, #kontakt { padding: 4rem 5%; }
+  footer { padding: 3rem 5% 1.5rem; }
+  .team-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .services-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .why-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-inner .footer-brand { grid-column: auto; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .price-tabs { width: 100%; }
+  .price-tab { flex: 1; text-align: center; }
+  h1 { font-size: clamp(2rem, 8vw, 2.8rem); }
+  h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+}
+
+@media (max-width: 480px) {
+  .hero-content { padding: 90px 5% 50px 5%; }
+  .hero-actions { flex-direction: column; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+  .hero-info { flex-direction: column; gap: 1.2rem; }
+  .team-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .price-tabs { flex-direction: column; }
+  .price-table { font-size: 0.8rem; }
+  .price-table th, .price-table td { padding: 0.7rem 0.5rem; }
+  .contact-grid { gap: 2rem; }
+  nav { padding: 0 4%; }
+}
+
+@media (max-width: 375px) {
+  .hero-content { padding: 85px 4% 45px 4%; }
+  #kdo-jsme, #sluzby, #cenik, #proc-my, #galerie, #kontakt { padding: 3rem 4%; }
+  footer { padding: 2.5rem 4% 1.5rem; }
+}
+
+/* Prevent text overflow on small screens */
+* { word-break: break-word; }
+img, svg { max-width: 100%; }
+
+/* Touch target sizes */
+@media (max-width: 900px) {
+  input, textarea, select, button { font-size: 16px; }
+  .phone-card { min-height: 60px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M11 3C11 3 7 7 7 11.5C7 14.538 8.8 17 11 17C13.2 17 15 14.538 15 11.5C15 7 11 3 11 3Z" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M7 11.5C7 11.5 4 13 4 15.5C4 17.433 5.567 19 7.5 19" stroke="white" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+        <path d="M15 11.5C15 11.5 18 13 18 15.5C18 17.433 16.433 19 14.5 19" stroke="white" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+      </svg>
+    </div>
+    <span class="nav-logo-text">Margita</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#kdo-jsme">Kdo jsme</a></li>
+    <li><a href="#sluzby">Služby</a></li>
+    <li><a href="#cenik">Ceník</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#kontakt" class="nav-cta">Kontakt</a></li>
+  </ul>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="nav-mobile" id="mobile-menu">
+  <a href="#kdo-jsme" class="mobile-link">Kdo jsme</a>
+  <a href="#sluzby" class="mobile-link">Služby</a>
+  <a href="#cenik" class="mobile-link">Ceník</a>
+  <a href="#galerie" class="mobile-link">Galerie</a>
+  <a href="#kontakt" class="mobile-link mobile-cta">Kontakt</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+      Studio v Uherském Hradišti
+    </div>
+    <h1 class="hero-title">
+      Elegantní kadeřnictví<br>
+      v srdci <em>Hradiště</em>
+    </h1>
+    <p class="hero-sub">
+      Nabídneme vám ve studiu Margita zážitky v oblasti krásy, které jsou přizpůsobeny vašemu jedinečnému stylu. Nasloucháme vašim přáním a přidáváme špetku kreativity navíc.
+    </p>
+    <div class="hero-actions">
+      <a href="tel:+420604518316" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.72a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.5 16z"/></svg>
+        Objednat se
+      </a>
+      <a href="#sluzby" class="btn btn-ghost">Naše služby</a>
+    </div>
+    <div class="hero-info">
+      <div class="hero-info-item">
+        <span>Telefon</span>
+        <span>+420 604 518 316</span>
+      </div>
+      <div class="hero-info-item">
+        <span>Provoz</span>
+        <span>Po–Pá od 8:00</span>
+      </div>
+      <div class="hero-info-item">
+        <span>Adresa</span>
+        <span>Protzkarova 686, 4. p.</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="hero-geo">
+      <div class="hero-geo-circle"></div>
+      <div class="hero-geo-circle"></div>
+      <div class="hero-geo-circle"></div>
+    </div>
+    <div class="hero-clay-block"></div>
+    <span class="hero-monogram">M</span>
+    <div class="hero-visual-inner">
+      <div class="hero-card">
+        <div class="hero-card-label">Váš tým</div>
+        <h3>Čtyři zkušené kadeřnice</h3>
+        <p>Každá se specializuje na jiné techniky — vždy najdete svoji ideální stylistku.</p>
+        <div class="hero-card-team">
+          <div class="hero-card-dot">G</div>
+          <div class="hero-card-dot">M</div>
+          <div class="hero-card-dot">K</div>
+          <div class="hero-card-dot">L</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KDO JSME -->
+<section id="kdo-jsme">
+  <div class="about-header fade-up">
+    <div>
+      <span class="section-label">Kdo jsme</span>
+      <h2>Každý účes má vyprávět příběh — <em style="font-style:italic;color:var(--clay)">ten váš</em></h2>
+    </div>
+    <div class="about-header-right">
+      <div class="about-line"></div>
+      <p>Ke každému klientovi přistupujeme s péčí a nasloucháme jeho přáním. Čtyři vášnivé kadeřnice, jeden společný cíl — aby jste odcházeli spokojení a krásní.</p>
+    </div>
+  </div>
+  <div class="team-grid">
+    <div class="team-card fade-up d1">
+      <div class="team-initial">G</div>
+      <div class="team-name">Gabriela Hradská</div>
+      <a href="tel:+420733171070" class="team-phone">+420 733 171 070</a>
+      <p class="team-bio">Specializuje se na módní barvení vlasů, melírování, dámské módní střihy, pánské stříhání a tvorbu účesů. Sleduje aktuální trendy a přináší je do své práce.</p>
+    </div>
+    <div class="team-card fade-up d2">
+      <div class="team-initial">M</div>
+      <div class="team-name">Mariana Burešová</div>
+      <a href="tel:+420733191170" class="team-phone">+420 733 191 170</a>
+      <p class="team-bio">Baví ji všechny kadeřnické úkony — od barvení přes dámské, pánské i dětské střihy po preparace. Nejvíce se specializuje na techniky odbarvování: balayage, melírování a barevné melíry.</p>
+    </div>
+    <div class="team-card fade-up d3">
+      <div class="team-initial">K</div>
+      <div class="team-name">Kateřina Klepáčová</div>
+      <a href="tel:+420733933529" class="team-phone">+420 733 933 529</a>
+      <p class="team-bio">Zaměřuje se na barvení vlasů, dámské i pánské střihy, melírování a odbarvování. Ke každému klientovi přistupuje individuálně, aby byl výsledek přesně podle jeho představ.</p>
+    </div>
+    <div class="team-card fade-up d4">
+      <div class="team-initial">L</div>
+      <div class="team-name">Laura Gavanda</div>
+      <a href="tel:+420776587525" class="team-phone">+420 776 587 525</a>
+      <p class="team-bio">Specializuje se na dámské i pánské střihy, barvení, melírování, odbarvování a preparace vlasů. Dbá na to, aby účes nejen slušel, ale byl i praktický a snadno se upravoval.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SLUŽBY -->
+<section id="sluzby">
+  <div class="section-header fade-up">
+    <span class="section-label">Služby</span>
+    <h2>Co pro vás uděláme</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up d1">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M8 12h8M12 8v8"/></svg>
+      </div>
+      <div class="service-name">Barvení vlasů</div>
+      <p class="service-desc">Kompletní služby barvení od klasického tónování po melír a balayage — vždy s mytím, foukanou a stylingem.</p>
+    </div>
+    <div class="service-card fade-up d2">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><path d="M7.5 7.5C8.5 6.5 10 6 12 6s3.5.5 4.5 1.5"/><path d="M7.5 16.5C8.5 17.5 10 18 12 18s3.5-.5 4.5-1.5"/><path d="M3 12h2M19 12h2"/></svg>
+      </div>
+      <div class="service-name">Dámský střih</div>
+      <p class="service-desc">Dámské střihy a foukaná s mytím, regenerací a precizním stylingem přizpůsobeným vašemu stylu.</p>
+    </div>
+    <div class="service-card fade-up d3">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+      </div>
+      <div class="service-name">Pánský střih</div>
+      <p class="service-desc">Pánské střihy s mytím a úpravou pro čistý a upravený vzhled. Rychle, precizně, přesně podle vás.</p>
+    </div>
+    <div class="service-card fade-up d4">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+      </div>
+      <div class="service-name">Vlasové úpravy</div>
+      <p class="service-desc">Ondulace, tepelné úpravy a další péče pro dokonalý vzhled vlasů. Trvalá i vodová ondulace.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CENÍK -->
+<section id="cenik">
+  <div class="fade-up">
+    <span class="section-label">Ceník 2026</span>
+    <h2>Transparentní ceny</h2>
+  </div>
+  <p class="fade-up" style="color:rgba(255,255,255,0.6); max-width: 560px; margin-bottom: 1.5rem; font-size: 0.9rem; margin-top: 0.5rem;">Orientační ceník pro krátké, střední a dlouhé vlasy. Konečná cena se odvíjí od délky a hustoty vlasů.</p>
+
+  <div class="price-note fade-up">
+    <strong>Poznámka k barvení:</strong> Konečná cena za barvení a zesvětlení se bude odvíjet od délky a hustoty vlasů. Pro upřesnění ceny nám neváhejte zavolat na <strong style="color:var(--clay)">+420 604 518 316</strong>.
+  </div>
+
+  <div class="price-tabs fade-up">
+    <button class="price-tab active" data-tab="strihy">Střihy & Foukaná</button>
+    <button class="price-tab" data-tab="barveni">Barvení</button>
+    <button class="price-tab" data-tab="upravy">Vlasové úpravy</button>
+    <button class="price-tab" data-tab="ostatni">Ostatní</button>
+  </div>
+
+  <div class="price-panel active" id="tab-strihy">
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Služba</th>
+          <th>Krátké</th>
+          <th>Střední</th>
+          <th>Dlouhé</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <span class="price-service-name">Foukaná</span>
+            <span class="price-service-sub">mytí, regenerace, foukaná, styling</span>
+          </td>
+          <td>500 Kč</td>
+          <td>550 Kč</td>
+          <td>600 Kč</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="price-service-name">Dámský střih</span>
+            <span class="price-service-sub">mytí, střih, foukaná, styling</span>
+          </td>
+          <td>600 Kč</td>
+          <td>720 Kč</td>
+          <td>850 Kč</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="price-service-name">Suchý střih</span>
+            <span class="price-service-sub">bez mytí</span>
+          </td>
+          <td>450 Kč</td>
+          <td class="price-dash">—</td>
+          <td class="price-dash">—</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="price-service-name">Pánský střih</span>
+            <span class="price-service-sub">+ mytí 350 Kč</span>
+          </td>
+          <td>300 Kč</td>
+          <td class="price-dash">—</td>
+          <td class="price-dash">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="price-panel" id="tab-barveni">
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Služba</th>
+          <th>Krátké</th>
+          <th>Střední</th>
+          <th>Dlouhé</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <span class="price-service-name">Barvení</span>
+            <span class="price-service-sub">barva, mytí, foukaná, styling</span>
+          </td>
+          <td>1 300 Kč</td>
+          <td>1 700 Kč</td>
+          <td>2 150 Kč</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="price-service-name">Barvení + střih</span>
+            <span class="price-service-sub">barva, mytí, střih, foukaná, styling</span>
+          </td>
+          <td>1 400 Kč</td>
+          <td>1 800 Kč</td>
+          <td>2 200 Kč</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="price-service-name">Melír</span>
+            <span class="price-service-sub">melír, mytí, foukaná, styling</span>
+          </td>
+          <td>1 450 Kč</td>
+          <td>1 850 Kč</td>
+          <td>2 350 Kč</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="price-service-name">Melír + střih</span>
+            <span class="price-service-sub">melír, mytí, střih, foukaná, styling</span>
+          </td>
+          <td>1 500 Kč</td>
+          <td>1 900 Kč</td>
+          <td>2 400 Kč</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="price-service-name">Balayage</span>
+            <span class="price-service-sub">balayage, mytí, foukaná, styling</span>
+          </td>
+          <td>1 600 Kč</td>
+          <td>1 900 Kč</td>
+          <td>2 400 Kč</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="price-service-name">Balayage + střih</span>
+            <span class="price-service-sub">balayage, mytí, střih, foukaná, styling</span>
+          </td>
+          <td>1 700 Kč</td>
+          <td>2 000 Kč</td>
+          <td>2 500 Kč</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="price-panel" id="tab-upravy">
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Služba</th>
+          <th>Krátké</th>
+          <th>Střední</th>
+          <th>Dlouhé</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <span class="price-service-name">Trvalá ondulace</span>
+          </td>
+          <td>600 Kč</td>
+          <td>850 Kč</td>
+          <td>990 Kč</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="price-service-name">Vodová ondulace</span>
+          </td>
+          <td>190 Kč</td>
+          <td>230 Kč</td>
+          <td>350 Kč</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="price-service-name">Tepelná úprava</span>
+          </td>
+          <td>180 Kč</td>
+          <td class="price-dash">—</td>
+          <td class="price-dash">—</td>
+        </tr>
+        <tr>
+          <td>
+            <span class="price-service-name">Vysušení</span>
+          </td>
+          <td>90 Kč</td>
+          <td class="price-dash">—</td>
+          <td class="price-dash">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="price-panel" id="tab-ostatni">
+    <table class="price-table">
+      <thead>
+        <tr>
+          <th>Položka</th>
+          <th>Cena</th>
+          <th></th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <span class="price-service-name">10 g barvícího produktu</span>
+            <span class="price-service-sub">příplatek za nadstandardní množství</span>
+          </td>
+          <td>100 Kč</td>
+          <td class="price-dash">—</td>
+          <td class="price-dash">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- PROČ MY -->
+<section id="proc-my">
+  <div class="fade-up">
+    <span class="section-label">Proč my</span>
+    <h2>Co nás odlišuje</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-item fade-up d1">
+      <div class="why-number">01</div>
+      <div class="why-title">Individuální přístup</div>
+      <p class="why-desc">Ke každému klientovi přistupujeme podle jeho preferencí. Žádné šablony, jen váš osobní styl.</p>
+    </div>
+    <div class="why-item fade-up d2">
+      <div class="why-number">02</div>
+      <div class="why-title">Mladý, vášnivý tým</div>
+      <p class="why-desc">Čtyři kadeřnice s láskou ke svému řemeslu. Sledujeme trendy a přinášíme je do každé návštěvy.</p>
+    </div>
+    <div class="why-item fade-up d3">
+      <div class="why-number">03</div>
+      <div class="why-title">Nejkvalitnější přípravky</div>
+      <p class="why-desc">Používáme pouze profesionální přípravky pro zdravé a krásné vlasy. Na kvalitě nikdy nešetříme.</p>
+    </div>
+    <div class="why-item fade-up d4">
+      <div class="why-number">04</div>
+      <div class="why-title">Přátelská atmosféra</div>
+      <p class="why-desc">Profesionální, ale uvolněné prostředí. U nás se budete cítit jako doma a odejdete s úsměvem.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <div class="fade-up">
+    <span class="section-label">Galerie</span>
+    <h2>Naše práce</h2>
+  </div>
+  <div class="gallery-grid">
+    <!-- Placeholder tiles for gallery — replace with real photos -->
+    <div class="gallery-item fade-up d1">
+      <div class="gallery-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Fotografie prací
+      </div>
+    </div>
+    <div class="gallery-item fade-up d2">
+      <div class="gallery-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Fotografie prací
+      </div>
+    </div>
+    <div class="gallery-item fade-up d3">
+      <div class="gallery-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Fotografie prací
+      </div>
+    </div>
+    <div class="gallery-item fade-up d1">
+      <div class="gallery-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Fotografie prací
+      </div>
+    </div>
+    <div class="gallery-item fade-up d2">
+      <div class="gallery-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Fotografie prací
+      </div>
+    </div>
+    <div class="gallery-item fade-up d3">
+      <div class="gallery-placeholder">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Fotografie prací
+      </div>
+    </div>
+  </div>
+  <p class="gallery-note">Více fotografií našich prací najdete na <a href="https://www.instagram.com/studiomargita" target="_blank" rel="noopener">@studiomargita</a> na Instagramu.</p>
+</section>
+
+<!-- KONTAKT -->
+<section id="kontakt">
+  <div class="fade-up">
+    <span class="section-label">Kontakt</span>
+    <h2>Přijďte nás navštívit</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info-block">
+      <div class="contact-item fade-up d1">
+        <div class="contact-item-label">Adresa</div>
+        <div class="contact-item-value">
+          Protzkarova 686<br>
+          686 01 Uherské Hradiště<br>
+          4. patro
+        </div>
+      </div>
+      <div class="contact-item fade-up d2">
+        <div class="contact-item-label">Otevírací doba</div>
+        <table class="hours-table">
+          <tr><td>Pondělí – Pátek</td><td>od 08:00, dle objednání</td></tr>
+          <tr><td>Sobota</td><td>dle objednání</td></tr>
+          <tr><td>Neděle</td><td class="hours-closed">Zavřeno</td></tr>
+        </table>
+      </div>
+      <div class="contact-item fade-up d3">
+        <div class="contact-item-label">Jak nás najít</div>
+        <div class="contact-directions">
+          <h3>Zeleno-oranžová budova</h3>
+          <p>Sídlíme ve 4. patře zeleno-oranžové budovy na ulici Protzkarova. Vejděte hlavním vchodem, po schodech do prvního patra, poté doleva a chodbou až k výtahu — volte číslo 4.</p>
+          <p><strong style="color:var(--slate)">Bezbariérový přístup:</strong> Použijte vchod ze zadní strany budovy (ze dvorního parkoviště).</p>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-side fade-up d2">
+      <div class="contact-form-note">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.72a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.5 16z"/></svg>
+        <p><strong>Objednávání probíhá pouze telefonicky.</strong> Zavolejte nám — rádi vám najdeme termín, který vám vyhovuje.</p>
+      </div>
+      <div class="contact-phones">
+        <a href="tel:+420604518316" class="phone-card">
+          <div class="phone-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.72a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.5 16z"/></svg>
+          </div>
+          <div class="phone-info">
+            <div class="phone-label">Hlavní linka · každý den od 8:00</div>
+            <div class="phone-number">+420 604 518 316</div>
+          </div>
+        </a>
+        <a href="tel:+420773171080" class="phone-card">
+          <div class="phone-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.72a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.5 16z"/></svg>
+          </div>
+          <div class="phone-info">
+            <div class="phone-label">Alternativní linka</div>
+            <div class="phone-number">+420 773 171 080</div>
+          </div>
+        </a>
+      </div>
+      <div class="social-section">
+        <div class="social-section-label">Sledujte nás</div>
+        <div class="social-links">
+          <a href="https://www.instagram.com/studiomargita" target="_blank" rel="noopener" class="social-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            @studiomargita
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">
+          <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 3C11 3 7 7 7 11.5C7 14.538 8.8 17 11 17C13.2 17 15 14.538 15 11.5C15 7 11 3 11 3Z" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M7 11.5C7 11.5 4 13 4 15.5C4 17.433 5.567 19 7.5 19" stroke="white" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+            <path d="M15 11.5C15 11.5 18 13 18 15.5C18 17.433 16.433 19 14.5 19" stroke="white" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+        </div>
+        <span class="nav-logo-text">Studio Margita</span>
+      </a>
+      <p class="footer-tagline">Moderní kadeřnický salon zaměřený na individuální péči, nadčasový styl a posilující zážitky v oblasti stylingu.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigace</h4>
+      <ul>
+        <li><a href="#kdo-jsme">Kdo jsme</a></li>
+        <li><a href="#sluzby">Služby</a></li>
+        <li><a href="#cenik">Ceník</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#kontakt">Kontakt</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Kontakt</h4>
+      <p>
+        Protzkarova 686, 4. p.<br>
+        686 01 Uherské Hradiště<br><br>
+        <a href="tel:+420604518316">+420 604 518 316</a><br>
+        <a href="tel:+420773171080">+420 773 171 080</a><br><br>
+        <a href="https://www.instagram.com/studiomargita" target="_blank" rel="noopener">@studiomargita</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 studiomargita.cz — Všechna práva vyhrazena</span>
+  </div>
+</footer>
+
+<script>
+// Nav scroll behavior
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
+
+// Hamburger menu
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+  });
+});
+
+// Price tabs
+document.querySelectorAll('.price-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.price-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.price-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    const panelId = 'tab-' + tab.dataset.tab;
+    document.getElementById(panelId).classList.add('active');
+  });
+});
+
+// Fade-up animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
